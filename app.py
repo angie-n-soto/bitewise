@@ -19,7 +19,7 @@ st.caption("An AI-driven multi-agent system delegating tasks to Scout, Vet, Revi
 with st.sidebar:
     # Sidebar: quick explanation + a switch to run the fake offline demo
     st.header("How it works")
-    st.write("BiteWise uses multiple AI agents working together to research pet food options, analyze veterinary guidelines, check ingredient quality, read online reviews, and verify safety recalls.")
+    st.write("BiteWise uses multiple AI agents working together to research pet food options, analyze veterinary guidelines, check ingredient quality, read online reviews, and look for recalls in a small sample list.")
     dry_run = st.checkbox(
         "Dry-run mode (offline simulation, no API calls)",
         value=not main.SDK_AVAILABLE
