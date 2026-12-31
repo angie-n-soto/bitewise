@@ -287,7 +287,7 @@ def run_dry_run_simulation(user_prompt: str):
     
     print("\n[Step 6] Orchestrator queries Safety Agent to check active food recalls.")
     print(" >> [A2A -> Safety Agent] 'Check active FDA recalls for Hill's Science Diet'")
-    print(" << [A2A <- Safety Agent] Safety check: 'No active recalls found in database for Hill's Science Diet.'")
+    print(" << [A2A <- Safety Agent] Safety check: 'Hill's Science Diet is not in the sample recall list, so it was not checked.'")
     
     report_text = (
         "### Vet Guidelines for Stomach Sensitivity\n"
@@ -295,7 +295,7 @@ def run_dry_run_simulation(user_prompt: str):
         "### Top Recommendation: Hill's Science Diet (Sensitive Stomach & Skin)\n"
         "- **Ingredient Assessment**: Oatmeal and prebiotic beet pulp present. Balanced formula.\n"
         "- **Online Sentiment**: High satisfaction on r/dogfood for allergy relief.\n"
-        "- **Safety Status**: Safe (No active recalls)."
+        "- **Recall Status**: Not checked. Look it up in the FDA's pet food recall list."
     )
 
     print("\n[Step 7] Orchestrator compiles findings and outputs the final report.")

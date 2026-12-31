@@ -16,7 +16,7 @@ This is a working model of the idea, not a tool to rely on. Only one of the five
 | **Nutritionist** | Checks ingredients | Fixed rules in code, applied to the ingredients it is given |
 | **Safety** | Looks for recalls | A sample list of 3 recalls. It does not connect to the FDA |
 
-> **Do not use this to decide whether a food is safe.** For any brand outside its 3 samples, the Safety tool answers that no recall history was found. That means the brand was not checked, not that it has no recalls.
+> **Do not use this to decide whether a food is safe.** For any brand outside its 3 samples, the Safety tool answers "not checked". That doesn't mean the brand has no recalls.
 
 The sample data is in [`tools/web_scout_tools.py`](tools/web_scout_tools.py).
 
@@ -197,15 +197,15 @@ None of these were designed into the system from the start; they're the product 
 ## Known Limitations
 
 - **Most of the data is sample data.** Scout, Vet, and Safety don't look anything up online. See [What Is Real and What Is Sample Data](#what-is-real-and-what-is-sample-data).
-- **No recall found doesn't mean safe.** The Safety tool should say "not checked" for a brand it doesn't know. Today it says no recall history was found.
-- **There are no automated tests yet.** The live path is checked by running it by hand.
+- **Most brands come back as "not checked".** The Safety tool only knows 3 sample recalls. It used to say "no recall history" for every other brand, which sounded like a clean record.
+- **Only the recall answers have automated tests.** Run them with `python -m unittest`. The live path is checked by running it by hand.
 - **Reddit RSS has no keyword search.** Subreddit `.rss` feeds return recent posts, not posts matching a specific brand or product name — so Review Agent sentiment for a specific product is sometimes limited, and the agent will say so explicitly rather than fabricate results. Formal Reddit API access (currently blocked by Reddit's app review process) would allow real keyword-scoped search.
 - **Ingredient analysis needs an ingredient list.** The Nutritionist can't look one up, and its rules match words, so they can miss things or flag harmless ones.
 - **This is not veterinary advice.** All recommendations are informational. Talk to your own veterinarian, especially about a diagnosed condition.
 
 ## What's Next
 
-The first step is real recall data, with a clear "not checked" when a brand isn't found. Next is counting answers instead of questions, and holding the report until every specialist has replied. After that: persistent per-pet profile memory (so repeat visits don't require re-describing the pet), formal Reddit API approval to replace the RSS fallback with richer comment-level sentiment, and enforced parallel fan-out in the Orchestrator so independent specialist calls (which currently can run sequentially) execute concurrently to reduce total response latency.
+The first step is real recall data. Next is counting answers instead of questions, and holding the report until every specialist has replied. After that: persistent per-pet profile memory (so repeat visits don't require re-describing the pet), formal Reddit API approval to replace the RSS fallback with richer comment-level sentiment, and enforced parallel fan-out in the Orchestrator so independent specialist calls (which currently can run sequentially) execute concurrently to reduce total response latency.
 
 Built with AI-assisted development.
 

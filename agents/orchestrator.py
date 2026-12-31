@@ -45,7 +45,7 @@ def get_orchestrator_config(api_key: str, model: str, delegation_tools: List[Cal
         "3. Query the Vet Agent for guidelines on the pet's condition or recommendations.\n"
         "4. Query the Review Agent to gather public reviews for candidates.\n"
         "5. Query the Nutritionist Agent to check ingredients and build a food plan.\n"
-        "6. Query the Safety Agent to ensure none of the candidates have active recalls.\n"
+        "6. Query the Safety Agent about each candidate. If it says a brand was not checked, write 'Not checked' as its recall status, never 'safe' or 'no recalls'.\n"
         "7. Compile and synthesize the results into a beautiful, structured recommendation list. "
         "Provide clear sections for Vet Guidelines, Product Recommendations (including Ingredient analysis, Recall status, and Forum reviews), and Next Steps.\n"
         "Keep the final report to roughly 300-400 words total, with 1-3 sentences per section, prioritizing clarity over exhaustiveness.\n\n"

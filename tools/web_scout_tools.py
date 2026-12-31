@@ -85,15 +85,16 @@ def search_veterinary_articles(query: str) -> str:
 
 def check_pet_food_recalls(brand: str) -> str:
     """
-    Search latest safety reports, FDA recall lists, and news articles for safety warning issues.
+    Look up a brand in a small sample list of past recalls. This does not search the FDA database.
     
     Args:
         brand: The brand name to check (e.g., "Orijen", "Purina").
         
     Returns:
-        FDA recall history or active safety alerts for the brand.
+        "recall found" with details, or "not checked" when the brand is not in the sample list.
+        "Not checked" does not mean the brand has no recalls.
     """
-    # Mocks representing FDA recall database
+    # Sample data, not the FDA recall database
     recalls = [
         {"brand": "Darwin's", "date": "2023-09-15", "reason": "Potential Salmonella contamination in select raw pet food batches", "severity": "High"},
         {"brand": "Midwestern Pet Foods", "date": "2021-03-22", "reason": "Aflatoxin levels exceeding safety limits", "severity": "Critical"},
@@ -104,9 +105,9 @@ def check_pet_food_recalls(brand: str) -> str:
     matches = [r for r in recalls if r["brand"].lower() in brand_lower]
     
     if matches:
-        return json.dumps({"brand": brand, "has_recalls": True, "details": matches}, indent=2)
+        return json.dumps({"brand": brand, "result": "recall found", "details": matches}, indent=2)
     else:
-        return json.dumps({"brand": brand, "has_recalls": False, "status": "No active FDA recall history or news safety warnings found in the database."}, indent=2)
+        return json.dumps({"brand": brand, "result": "not checked", "status": "This brand is not in the sample recall list, so its recall history was not checked. Do not report it as safe or free of recalls. Check the FDA's pet food recall list."}, indent=2)
 
 
 def analyze_ingredients(ingredients: str) -> str:

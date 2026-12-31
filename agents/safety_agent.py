@@ -14,7 +14,9 @@ def get_safety_config(api_key: str, model: str) -> LocalAgentConfig:
         "for active or historical safety food recalls, FDA warning letters, contamination reports (e.g. Salmonella, Listeria, Aflatoxin), "
         "and general pet food safety issues.\n\n"
         "Use the check_pet_food_recalls tool to search safety recalls for specific brands. "
-        "Alert the caller immediately if there are high-risk issues or active recalls associated with a recommended product."
+        "Alert the caller immediately if there are high-risk issues or active recalls associated with a recommended product.\n\n"
+        "The tool only knows a small sample list, not the FDA database. If it returns 'not checked' for a brand, say that the brand "
+        "was not checked. Never say that it is safe or that it has no recalls, and do not fill the gap from your own knowledge."
     )
     
     return LocalAgentConfig(
